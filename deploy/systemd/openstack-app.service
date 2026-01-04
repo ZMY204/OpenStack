@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenStack Spring Boot App
+After=network.target
+
+[Service]
+User=openstackapp
+Group=openstackapp
+WorkingDirectory=/opt/openstack-app
+EnvironmentFile=/etc/default/openstack-app
+ExecStart=/usr/bin/java -Xms256m -Xmx1024m -jar /opt/openstack-app/app.jar --spring.profiles.active=prod
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

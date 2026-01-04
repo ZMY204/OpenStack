@@ -1,0 +1,15 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+openstack:
+  auth:
+    url: ${OPENSTACK_AUTH_URL}
+    username: ${OPENSTACK_AUTH_USERNAME}
+    password: ${OPENSTACK_AUTH_PASSWORD}
+    domain: ${OPENSTACK_AUTH_DOMAIN:Default}
+    project: ${OPENSTACK_AUTH_PROJECT}
+    region: ${OPENSTACK_REGION:RegionOne}
+
+logging:
+  level:
+    root: INFO

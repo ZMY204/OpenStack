@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  openstack-app:
+    build: .
+    image: openstack-app:latest
+    container_name: openstack-app
+    restart: always
+    environment:
+      - OPENSTACK_AUTH_URL=https://openstack.example.com:5000/v3
+      - OPENSTACK_AUTH_USERNAME=demo_user
+      - OPENSTACK_AUTH_PASSWORD=demo_password
+      - OPENSTACK_AUTH_PROJECT=demo_project
+      - OPENSTACK_AUTH_DOMAIN=Default
+      - OPENSTACK_REGION=RegionOne
+    ports:
+      - "127.0.0.1:8080:8080"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

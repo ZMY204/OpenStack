@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+openstack:
+  auth:
+    url: https://openstack.example.com:5000/v3
+    username: demo_user
+    password: demo_password
+    domain: Default
+    project: demo_project
+    region: RegionOne
+
+logging:
+  level:
+    root: INFO
